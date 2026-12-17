@@ -1,0 +1,19 @@
+{
+  "_aciklama": "demo_6L icin ornek PDN tanimi. Degerler varsayimdir; kendi kartiniz icin kondansator listesini ve akim adimini degistirin.",
+  "rail": "+3V3",
+  "power_plane": "PWR",
+  "ground_plane": "GND2",
+  "v": 3.3,
+  "ripple": 0.05,
+  "i_step_a": 1.0,
+  "vrm_r_ohm": 0.002,
+  "vrm_l_h": 2e-8,
+  "cap_side": "bottom",
+  "cap_via_drill_mm": 0.3,
+  "cap_via_pitch_mm": 1.0,
+  "caps": [
+    {"name": "bulk 47u", "c_f": 4.7e-5, "esr_ohm": 0.01, "esl_h": 1.5e-9, "n": 1},
+    {"name": "4.7u 0603", "c_f": 4.7e-6, "esr_ohm": 0.006, "esl_h": 6e-10, "n": 2},
+    {"name": "100n 0402", "c_f": 1e-7, "esr_ohm": 0.03, "esl_h": 4e-10, "n": 6}
+  ]
+}

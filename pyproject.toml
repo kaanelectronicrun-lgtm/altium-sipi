@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "altium-sipi"
+version = "0.5.2"
+description = "Altium Designer kartlari icin SI/PI analiz kontrolcusu (2D alan cozucu, scikit-rf, openEMS)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-rf>=0.30",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.110", "uvicorn>=0.27"]
+watch = ["watchdog>=4.0"]
+overlay = ["PySide6>=6.5", "watchdog>=4.0"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+sipi = "sipi.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sipi*"]

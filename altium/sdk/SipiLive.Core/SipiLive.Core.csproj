@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Altium'a bagimli olmayan cekirdek: JSON yazici, degisiklik imzasi, secim kopruleri.
+       netstandard2.0: hem .NET Framework 4.x hem .NET 8 eklentisinden kullanilabilir. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>SipiLive.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

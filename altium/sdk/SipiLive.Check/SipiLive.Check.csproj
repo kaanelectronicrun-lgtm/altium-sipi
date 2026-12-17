@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Cekirdegin Altium'suz kontrolu: ornek karti okur, ayni bicimde yazar, imza/debounce/kopru davranisini dener.
+       Calistirma: dotnet run (arguman: ornek .sipi.json ve cikti klasoru, README.md) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SipiLive.Core\SipiLive.Core.csproj" />
+  </ItemGroup>
+</Project>

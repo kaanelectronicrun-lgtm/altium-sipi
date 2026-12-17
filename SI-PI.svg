@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>SI-PI Panel</title>
+  <defs>
+    <linearGradient id="board" x2="0.65" y2="1">
+      <stop stop-color="#143756"/><stop offset="1" stop-color="#061124"/>
+    </linearGradient>
+    <linearGradient id="signal" x2="1" y2="0">
+      <stop stop-color="#21c9ec"/><stop offset="1" stop-color="#61ffd1"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="5" width="246" height="246" rx="56" fill="url(#board)" stroke="#28506b" stroke-width="4"/>
+  <g fill="none" stroke="#29506b" stroke-width="5" stroke-linecap="round">
+    <path d="M29 101h26l20-20V47M181 209v-34l20-20h26"/>
+    <circle cx="75" cy="40" r="7"/><circle cx="181" cy="216" r="7"/>
+  </g>
+  <path d="M40 142H80L108 52l38 152 28-90h42" fill="none" stroke="url(#signal)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0a1b30" stroke="#ffad64" stroke-width="11">
+    <circle cx="40" cy="142" r="14"/><circle cx="216" cy="114" r="14"/>
+  </g>
+</svg>

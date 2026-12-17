@@ -1,0 +1,16 @@
+.venv/
+.venv-ems/
+build/
+dist/
+__pycache__/
+.pytest_cache/
+.sipi_cache/
+kurulum.log
+exe_yap.log
+*.sipi.select.txt
+*.egg-info/
+emtools.json
+kurulum_emtools.log
+altium/sdk/**/bin/
+altium/sdk/**/obj/
+*.sipi.focus.txt

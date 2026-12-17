@@ -1,0 +1,236 @@
+{
+ "format": "altium-sipi/1",
+ "source": "demo_6L.PcbDoc",
+ "units": "mm",
+ "layers": [
+  {
+   "id": "Top Layer",
+   "name": "TOP",
+   "kind": "signal",
+   "copper_mm": 0.035,
+   "diel": {
+    "name": "PP-1080",
+    "material": "FR-4 Prepreg",
+    "type": "prepreg",
+    "height_mm": 0.1,
+    "er": 4.1
+   }
+  },
+  {
+   "id": "Internal Plane 1",
+   "name": "GND",
+   "kind": "plane",
+   "copper_mm": 0.035,
+   "diel": {
+    "name": "Core-1",
+    "material": "FR-4 Core",
+    "type": "core",
+    "height_mm": 0.2,
+    "er": 4.4
+   }
+  },
+  {
+   "id": "Mid-Layer 1",
+   "name": "SIG3",
+   "kind": "signal",
+   "copper_mm": 0.018,
+   "diel": {
+    "name": "PP-2116",
+    "material": "FR-4 Prepreg",
+    "type": "prepreg",
+    "height_mm": 0.2,
+    "er": 4.1
+   }
+  },
+  {
+   "id": "Internal Plane 2",
+   "name": "GND2",
+   "kind": "plane",
+   "copper_mm": 0.035,
+   "diel": {
+    "name": "Core-2",
+    "material": "FR-4 Core",
+    "type": "core",
+    "height_mm": 0.7,
+    "er": 4.4
+   }
+  },
+  {
+   "id": "Internal Plane 3",
+   "name": "PWR",
+   "kind": "plane",
+   "copper_mm": 0.035,
+   "diel": {
+    "name": "PP-1080",
+    "material": "FR-4 Prepreg",
+    "type": "prepreg",
+    "height_mm": 0.1,
+    "er": 4.1
+   }
+  },
+  {
+   "id": "Bottom Layer",
+   "name": "BOT",
+   "kind": "signal",
+   "copper_mm": 0.035,
+   "diel": null
+  }
+ ],
+ "nets": [
+  {
+   "name": "+3V3"
+  },
+  {
+   "name": "CLK_25M"
+  },
+  {
+   "name": "DDR_DQ0"
+  },
+  {
+   "name": "DDR_DQ1"
+  },
+  {
+   "name": "GND"
+  },
+  {
+   "name": "SPI_MOSI"
+  },
+  {
+   "name": "USB_D_N"
+  },
+  {
+   "name": "USB_D_P"
+  }
+ ],
+ "tracks": [
+  {
+   "net": "USB_D_P",
+   "layer": "Top Layer",
+   "x1": 0,
+   "y1": 10.0,
+   "x2": 25,
+   "y2": 10.0,
+   "w": 0.15
+  },
+  {
+   "net": "USB_D_P",
+   "layer": "Top Layer",
+   "x1": 25,
+   "y1": 10.0,
+   "x2": 28,
+   "y2": 13.0,
+   "w": 0.15
+  },
+  {
+   "net": "USB_D_N",
+   "layer": "Top Layer",
+   "x1": 0,
+   "y1": 9.73,
+   "x2": 25.3,
+   "y2": 9.73,
+   "w": 0.15
+  },
+  {
+   "net": "USB_D_N",
+   "layer": "Top Layer",
+   "x1": 25.3,
+   "y1": 9.73,
+   "x2": 28.5,
+   "y2": 12.93,
+   "w": 0.15
+  },
+  {
+   "net": "DDR_DQ0",
+   "layer": "Top Layer",
+   "x1": 0,
+   "y1": 20,
+   "x2": 4,
+   "y2": 20,
+   "w": 0.17
+  },
+  {
+   "net": "DDR_DQ0",
+   "layer": "Mid-Layer 1",
+   "x1": 4,
+   "y1": 20,
+   "x2": 34,
+   "y2": 20,
+   "w": 0.16
+  },
+  {
+   "net": "DDR_DQ1",
+   "layer": "Top Layer",
+   "x1": 0,
+   "y1": 22,
+   "x2": 1,
+   "y2": 22,
+   "w": 0.08
+  },
+  {
+   "net": "DDR_DQ1",
+   "layer": "Top Layer",
+   "x1": 1,
+   "y1": 22,
+   "x2": 4,
+   "y2": 22,
+   "w": 0.17
+  },
+  {
+   "net": "DDR_DQ1",
+   "layer": "Mid-Layer 1",
+   "x1": 4,
+   "y1": 22,
+   "x2": 34,
+   "y2": 22,
+   "w": 0.16
+  },
+  {
+   "net": "CLK_25M",
+   "layer": "Top Layer",
+   "x1": 0,
+   "y1": 30,
+   "x2": 40,
+   "y2": 30,
+   "w": 0.17
+  },
+  {
+   "net": "SPI_MOSI",
+   "layer": "Top Layer",
+   "x1": 5,
+   "y1": 30.32,
+   "x2": 35,
+   "y2": 30.32,
+   "w": 0.17
+  },
+  {
+   "net": "SPI_MOSI",
+   "layer": "Top Layer",
+   "x1": 35,
+   "y1": 30.32,
+   "x2": 38,
+   "y2": 33.32,
+   "w": 0.17
+  }
+ ],
+ "arcs": [],
+ "vias": [
+  {
+   "net": "DDR_DQ0",
+   "x": 4,
+   "y": 20,
+   "hole": 0.2,
+   "d": 0.45,
+   "from": "Top Layer",
+   "to": "Mid-Layer 1"
+  },
+  {
+   "net": "DDR_DQ1",
+   "x": 4,
+   "y": 22,
+   "hole": 0.2,
+   "d": 0.45,
+   "from": "Top Layer",
+   "to": "Mid-Layer 1"
+  }
+ ]
+}

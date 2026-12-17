@@ -1,0 +1,20 @@
+{
+  "default_tan_d": 0.02,
+  "materials_tan_d": {"FR-4 Prepreg": 0.021, "FR-4 Core": 0.018},
+  "impedance": [
+    {"net_pattern": "DDR_DQ*", "z0": 50, "tolerance_pct": 10},
+    {"net_pattern": "CLK_*", "z0": 50, "tolerance_pct": 10}
+  ],
+  "diff_pairs": [
+    {"pos_pattern": "USB_*_P", "neg_suffix_from": "_P", "neg_suffix_to": "_N", "zdiff": 90, "tolerance_pct": 10}
+  ],
+  "crosstalk": [
+    {"net_patterns": ["CLK_*", "SPI_*", "DDR_*"], "max_next_pct": 3.0, "max_check_spacing_mm": 1.0, "min_parallel_mm": 2.0}
+  ],
+  "rise_time_ps": 300,
+  "soldermask_mm": 0.01,
+  "soldermask_er": 3.5,
+  "report_freq_ghz": 5.0,
+  "f_max_ghz": 20.0,
+  "f_points": 401
+}
