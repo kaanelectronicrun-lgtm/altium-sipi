@@ -10,8 +10,7 @@ Bu adimlar `KUR.bat` calistiktan sonra yapilir. Program kurulumlarini siz yapars
 2. FasterCap konsol modunda calisir: `FasterCap.exe dosya.lst -a0.005 -b` (`-b` = pencere acmadan).
 3. FastHenry2 Windows'ta pencereli bir programdir; Python onu COM ile surer
    (`FastHenry2.Document`). Bunun icin `.venv`'e `pywin32` gerekir; `KUR_EMTOOLS.bat` yukler.
-   Not: COM yolu kodda var ama Windows'ta henuz denenmedi; ilk calistirmada sorun cikarsa
-   `kurulum_emtools.log` dosyasini gonderin.
+   COM baglantisinda sorun cikarsa `kurulum_emtools.log` dosyasini kontrol edin.
 
 ## 2. ngspice
 
@@ -45,7 +44,28 @@ openEMS'in Python modulu ayri bir sanal ortamda olabilir; `emcheck` onu alt sure
     --pdn examples\pdn_demo.json --openems-python C:\openEMS\.venv-ems\Scripts\python.exe
 ```
 
-openEMS DLL'leri PATH'te degilse `SIPI_OPENEMS_LIB` ortam degiskeniyle klasorunu verin.
+Windows x64 openEMS 0.37.0 paketini `C:\openEMS\openEMS.exe` olacak sekilde
+acin. Python 3.13 icin proje klasorunde PowerShell ile:
+
+```powershell
+py -3.13 -m venv .venv-ems
+$wheels = (Get-ChildItem C:\openEMS\python\*cp313*.whl).FullName
+.\.venv-ems\Scripts\python.exe -m pip install $wheels scipy h5py matplotlib
+```
+
+`DLL load failed` hatasi alirsaniz yalnizca bu sanal ortamdaki
+`.venv-ems\Lib\site-packages\sitecustomize.py` dosyasina su satirlari ekleyin:
+
+```python
+import ctypes, os
+_dll_dir = os.add_dll_directory(r'C:\openEMS')
+_solver_dlls = [ctypes.WinDLL('C:/openEMS/' + name + '.dll')
+                for name in ('CSXCAD', 'openEMS', 'nf2ff')]
+```
+
+`.\.venv-ems\Scripts\python.exe -c "import openEMS, CSXCAD; print(openEMS.__version__)"`
+ile kontrol edin. `emcheck` komutuna `--openems-python "$PWD\.venv-ems\Scripts\python.exe"`
+ekleyin. Normal panel kurulumu bu ayri ortami otomatik secmez.
 
 ## 5. Calistirma
 

@@ -94,13 +94,19 @@ def run_inp(text: str, timeout: float = 900.0, workdir: str | Path | None = None
 
 
 def _run_com(progid: str, inp: Path, timeout: float) -> None:     # pragma: no cover - Windows
-    import win32com.client   # pywin32
-    fh = win32com.client.Dispatch(progid)
+    import win32con
+    import win32file
+    from win32com.client import dynamic
+
+    # FastHenry2 exposes no type library. Without this, pywin32 invokes
+    # zero-argument methods as properties and returns a bool instead.
+    fh = dynamic.Dispatch(progid)
+    fh._FlagAsMethod("IsRunning", "Stop", "Quit")
     try:
         if not fh.Run(f'"{inp}"'):
             raise RuntimeError("FastHenry2 simulasyonu baslatamadi")
         t0 = time.time()
-        while fh.IsRunning:
+        while fh.IsRunning():
             if time.time() - t0 > timeout:
                 fh.Stop()
                 raise TimeoutError("FastHenry2 zaman asimi")
@@ -110,6 +116,23 @@ def _run_com(progid: str, inp: Path, timeout: float) -> None:     # pragma: no c
             raise RuntimeError("FastHenry2 Zc.mat dosyasini model klasorune yazmadi")
     finally:
         fh.Quit()
+        del fh
+        # Quit is asynchronous. Wait until the server releases its working
+        # directory before TemporaryDirectory tries to remove it.
+        deadline = time.monotonic() + 5
+        while True:
+            try:
+                handle = win32file.CreateFile(
+                    str(inp.parent), win32con.DELETE,
+                    win32con.FILE_SHARE_READ | win32con.FILE_SHARE_WRITE | win32con.FILE_SHARE_DELETE,
+                    None, win32con.OPEN_EXISTING, win32con.FILE_FLAG_BACKUP_SEMANTICS, None)
+            except win32file.error as exc:
+                if exc.winerror != 32 or time.monotonic() >= deadline:
+                    raise
+                time.sleep(0.05)
+            else:
+                handle.Close()
+                break
 
 
 # --------------------------------------------------------------------------- yapi taslari

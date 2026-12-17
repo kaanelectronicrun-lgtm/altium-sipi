@@ -6,6 +6,8 @@ Altium Designer kartları için SI/PI analiz sisteminin ilk sürümü. Sıfırda
 elektromanyetik çözücü yazılmadı: 2D kesitler için küçük bir sonlu farklar
 alan çözücüsü, kanal modeli için scikit-rf, 3D doğrulama için openEMS kullanılıyor.
 
+[Üçüncü taraf yazılımlar, lisanslar ve kaynaklar](THIRD_PARTY_NOTICES.md)
+
 ## Kullanım kılavuzu — Windows
 
 **[ZIP indir](https://github.com/kaanelectronicrun-lgtm/altium-sipi/archive/refs/heads/main.zip)** · [Detaylı Windows kurulumu](KURULUM_WINDOWS.md) · [İsteğe bağlı EM araçları](KURULUM_EMTOOLS.md)
